@@ -75,7 +75,8 @@ object RuleCheckActor {
               Behaviors.same
 
             case PortfolioValueChecked(Success(value)) =>
-              println(s"Portfolio '${portfolio.name}' total value: $value")
+              // %.2f avoids printing raw Double summation artifacts (e.g. 122161.29999999999).
+              println(f"Portfolio '${portfolio.name}' total value: $value%.2f")
               Behaviors.same
 
             case PortfolioValueChecked(Failure(ex)) =>
